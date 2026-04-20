@@ -1,0 +1,18 @@
+menu "GPIO demo drivers"
+
+config GPIO_DEMO_LED
+	bool "GPIO demo LED driver"
+	depends on GPIOLIB && OF
+	help
+	  Built-in/platform driver for 2 LEDs.
+	  Creates /dev/led_dev and reads GPIOs from Device Tree.
+
+config GPIO_DEMO_BUTTON
+	bool "GPIO demo Button driver"
+	depends on GPIOLIB && OF && GPIO_DEMO_LED
+	help
+	  Built-in/platform driver for 2 buttons.
+	  Creates /dev/button_dev, uses interrupts, and toggles LEDs
+	  through the exported API from led_drv.
+
+endmenu

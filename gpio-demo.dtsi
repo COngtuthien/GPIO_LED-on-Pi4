@@ -1,0 +1,37 @@
+#include <dt-bindings/gpio/gpio.h>
+
+&gpio {
+	gpio_demo_led_pins: gpio_demo_led_pins {
+		brcm,pins = <17 27>;
+		brcm,function = <1 1>;
+		brcm,pull = <0 0>;
+	};
+
+	gpio_demo_button_pins: gpio_demo_button_pins {
+		brcm,pins = <22 23>;
+		brcm,function = <0 0>;
+		brcm,pull = <2 2>;
+	};
+};
+
+&{/} {
+	led_node: led_node {
+		compatible = "gpio-demo,led";
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_demo_led_pins>;
+		led-gpios = <&gpio 17 GPIO_ACTIVE_HIGH>,
+			    <&gpio 27 GPIO_ACTIVE_HIGH>;
+	};
+
+	button_node: button_node {
+		compatible = "gpio-demo,button";
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_demo_button_pins>;
+		button-gpios = <&gpio 22 GPIO_ACTIVE_LOW>,
+			       <&gpio 23 GPIO_ACTIVE_LOW>;
+		led-targets = <0 1>;
+		debounce-ms = <120 120>;
+	};
+};
