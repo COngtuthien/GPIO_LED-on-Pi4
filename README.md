@@ -390,16 +390,17 @@ If both `probe()` functions succeeded, `/dev/led_dev` and `/dev/button_dev` appe
 
 ```mermaid
 flowchart TD
-    A([Pi Firmware]) --> B[Read kernel image & DTB\nfrom /boot/firmware]
-    B --> C[Load kernel into RAM]
-    C --> D[Kernel starts up]
-    D --> E[Built-in drivers self-register\nvia module_platform_driver]
-    E --> F[OF core matches 'compatible' strings\nin DTB against driver of_match_table]
-    F --> G[led_probe called]
-    F --> H[button_probe called]
-    G --> I[/dev/led_dev created]
-    H --> J[/dev/button_dev created]
-    I & J --> K([System ready for user-space])
+    A([Pi Firmware]) --> B["Read kernel image & DTB<br/>from /boot/firmware"]
+    B --> C["Load kernel into RAM"]
+    C --> D["Kernel starts up"]
+    D --> E["Built-in drivers self-register<br/>via module_platform_driver"]
+    E --> F["OF core matches 'compatible' strings<br/>in DTB against driver of_match_table"]
+    F --> G["led_probe called"]
+    F --> H["button_probe called"]
+    G --> I["/dev/led_dev created"]
+    H --> J["/dev/button_dev created"]
+    I --> K([System ready for user-space])
+    J --> K
 
     style A fill:#4A90D9,color:#fff
     style K fill:#27AE60,color:#fff
